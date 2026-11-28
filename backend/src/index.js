@@ -183,7 +183,7 @@ function createApp({ env = process.env, fetchImpl = globalThis.fetch, timeoutMs 
   return app;
 }
 
-async function startServer({ env = process.env,host = env.HOST || '127.0.0.1',port = Number(env.PORT || 3000),...options } = {}) {
+async function startServer({ env = process.env,host = env.HOST || (env.PORT ? '0.0.0.0' : '127.0.0.1'),port = Number(env.PORT || 3000),...options } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT musi być liczbą od 1 do 65535.');
   const app = createApp({ ...options,env });
   return new Promise((resolve,reject) => {
