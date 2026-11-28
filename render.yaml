@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sw-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: 22
+      - key: BACKEND_ACCESS_KEY
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        value: "1539443070037266572"
+      - key: DISCORD_GUILD_ID
+        value: "1506076988564050081"
